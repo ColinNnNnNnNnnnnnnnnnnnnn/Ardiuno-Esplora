@@ -1,0 +1,46 @@
+ #include <Mouse.h>
+    #include <Esplora.h> // Also include the Esplora library to access its inputs
+    #include <Keyboard.h>
+
+    void setup() {
+     Mouse.begin();
+     Keyboard.begin();
+      }
+
+    void loop() { 
+    int mouseX = map(Esplora.readJoystickX(), 512, -512, -30, 30); // Example mapping
+    int mouseY = map(Esplora.readJoystickY(), -512, 512, -30, 30);
+    
+    Mouse.move(mouseX, mouseY, 0); // Move based on joystick input
+       
+        if (Esplora.readJoystickSwitch() == LOW) { // Assuming LOW when pressed
+     
+      Mouse.press(MOUSE_LEFT);
+    } else {
+      Mouse.release(MOUSE_LEFT);
+      // Setting Esplora buttons as key binding
+    }
+    int buttonState = digitalRead(Esplora.readButton(2));
+    if (Esplora.readButton(2)) {
+      Keyboard.release('a');
+    } else {
+      Keyboard.press('a');
+    }
+    delay (50);
+    digitalRead(Esplora.readButton(4));
+    if (Esplora.readButton(4)) {
+      Keyboard.release('d');
+    } else {
+      Keyboard.press('d');
+    }
+    digitalRead(Esplora.readButton(1));
+    if (Esplora.readButton(1)) {
+      Keyboard.release('p');
+    } else {
+      Keyboard.press('p');
+    }
+    int digitalRead(Esplora.readSlider());
+    Serial.println(Esplora.readSlider());
+    delay(50); // attempting to create the slider as a seperate device; untested
+    }
+    
